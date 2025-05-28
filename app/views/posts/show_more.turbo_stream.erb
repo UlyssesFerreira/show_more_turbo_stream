@@ -1,0 +1,21 @@
+<%= turbo_stream.append "posts" do %>
+<div style="font-size: 12px; color: gray;">Loaded page <%= @next_page - 1 %></div>
+  <%= render partial: "posts/post", collection: @posts, as: :post %>
+<% end %>
+
+<% if @more_comments %>
+  <!-- O metodo update atualiza apenas o conteudo do target (elemento com id 'load_more') pelo oque for passado dentro do bloco, preservando o elemento target -->
+  <%= turbo_stream.update "load_more" do %>
+    <%= link_to "Show more", show_more_posts_path(page: @next_page), data: { turbo_stream: true } %>
+  <% end %>
+<!--
+  O metodo replace substitui todo o elemento (target e seu conteudo), por conta disso é necessario passar no bloco a div com o id 'load_more'
+  <%# turbo_stream.replace "load_more" do %>
+    <div id="load_more">
+      <%# link_to "Show more", show_more_posts_path(page: @next_page), data: { turbo_stream: true } %>
+    </div>
+  <%# end %>
+-->
+<% else %>
+  <%= turbo_stream.remove "load_more" %>
+<% end %>

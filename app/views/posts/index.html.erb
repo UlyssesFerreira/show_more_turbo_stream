@@ -1,0 +1,19 @@
+<p style="color: green"><%= notice %></p>
+
+<% content_for :title, "Posts" %>
+
+<h1>Posts</h1>
+
+<div id="posts">
+  <% @posts.each do |post| %>
+    <%= render post %>
+  <% end %>
+</div>
+
+<br>
+<div id="load_more">
+  <%= link_to "Show more", show_more_posts_path(page: 2), data: { turbo_stream: true } %>
+</div>
+<br>
+
+<%= link_to("New post", new_post_path()) %>
