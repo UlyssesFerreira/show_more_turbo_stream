@@ -1,9 +1,15 @@
-# This file should ensure the existence of records required to run the application in every environment (production,
-# development, test). The code here should be idempotent so that it can be executed at any point in every environment.
-# The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
-#
-# Example:
-#
-#   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
-#     MovieGenre.find_or_create_by!(name: genre_name)
-#   end
+posts = [
+    { title: "Post Title 1", content: "Lorem ipsum dolor sit amet, consectetur adipiscing elit." },
+    { title: "Post Title 2", content: "Curabitur interdum dui sed quam lobortis, iaculis pellentesque libero imperdiet." },
+    { title: "Post Title 3", content: "Donec malesuada leo nec metus aliquam efficitur." },
+    { title: "Post Title 4", content: "Nunc tincidunt ex sed nisi mattis luctus quis ut justo." },
+    { title: "Post Title 5", content: "In laoreet justo et suscipit tempor." },
+    { title: "Post Title 6", content: "Sed euismod dui commodo, tincidunt arcu a, dignissim risus." },
+    { title: "Post Title 7", content: "Aenean eget quam at ante hendrerit blandit." },
+    { title: "Post Title 8", content: "Ut tempus quam vitae facilisis rutrum." },
+    { title: "Post Title 9", content: "Etiam vitae est malesuada, congue nulla ut, vestibulum nunc." },
+    { title: "Post Title 10", content: "Phasellus commodo sapien nec ullamcorper faucibus." },
+    { title: "Post Title 11", content: "Sed porttitor urna et consectetur suscipit." },
+    { title: "Post Title 12", content: "Praesent faucibus elit eget dui elementum tincidunt." }
+]
+Post.create(posts)
